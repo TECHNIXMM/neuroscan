@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroScan AI</title>
+  <link rel="stylesheet" href="Neuroscan.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ACCESS LOCK SCREEN -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-box" id="lockBox">
+      <p class="lock-badge">RESTRICTED AI ACCESS</p>
+      <h1>NeuroScan <span>AI</span></h1>
+      <p class="lock-text">Enter classified access code to unlock the neural detection engine.</p>
+
+      <div class="lock-input-wrap">
+        <input type="password" id="accessCode" placeholder="Enter Access Code..." />
+        <button id="toggleCode" class="toggle-code-btn">👁</button>
+      </div>
+
+      <button id="unlockBtn" class="primary-btn lock-btn">🔓 Unlock System</button>
+      <p class="lock-hint">Hint: <strong>NEURO-X</strong></p>
+      <small id="lockMessage">Awaiting authorization...</small>
+    </div>
+  </div>
+
+  <!-- STARTUP SCREEN -->
+  <div class="boot-screen" id="bootScreen">
+    <div class="boot-box">
+      <h1>NeuroScan <span>AI</span></h1>
+      <div class="boot-terminal" id="bootTerminal"></div>
+      <div class="boot-progress">
+        <div class="boot-progress-fill" id="bootProgressFill"></div>
+      </div>
+      <p class="boot-status" id="bootStatus">Booting neural engine...</p>
+    </div>
+  </div>
+
+  <!-- GUIDE POPUP -->
+  <div class="guide-overlay" id="guideOverlay">
+    <div class="guide-box">
+      <h2>🤣 How To Use NeuroScan AI</h2>
+      <p>
+        Welcome Agent 😎<br><br>
+        This app is for exposing suspicious humans in a very dramatic way.
+      </p>
+
+      <div class="guide-list">
+        <p><strong>Step 1:</strong> Enter the person's name.</p>
+        <p><strong>Step 2:</strong> Enter the question you asked them.</p>
+        <p><strong>Step 3:</strong> Enter or speak their answer.</p>
+        <p><strong>Step 4:</strong> Click <strong>Run NeuroScan</strong> and pretend it is connected to NASA.</p>
+      </div>
+
+      <div class="guide-example">
+        <h4>😂 Funny Example:</h4>
+        <p><strong>Name:</strong> Sodiq</p>
+        <p><strong>Question:</strong> Did you copy my assignment?</p>
+        <p><strong>Answer:</strong> No now 😅 trust me, I didn’t even open it.</p>
+      </div>
+
+      <p class="guide-note">
+        ⚠ If the app says <strong>Possible Deception Detected</strong>, just look at them silently for 5 seconds 😭
+      </p>
+
+      <div class="guide-actions">
+        <button id="startAppBtn" class="primary-btn">😂 Enter NeuroScan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-blur blur-1"></div>
+  <div class="bg-blur blur-2"></div>
+  <div class="particles" id="particles"></div>
+
+  <header class="navbar">
+    <div class="logo-wrap">
+      <div class="logo-circle"></div>
+      <h1>NeuroScan <span>AI</span></h1>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" id="helpBtn">How to Use</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <p class="badge">ADVANCED COGNITIVE DETECTION SYSTEM</p>
+        <h2>Read Truth.<br>Detect <span>Deception.</span></h2>
+        <p class="hero-text">
+          NeuroScan AI uses simulated neural analysis, hesitation tracking, confidence mapping,
+          and language behavior modeling to estimate truth patterns in human responses.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <h3>98.4%</h3>
+            <p>Pattern Sync</p>
+          </div>
+          <div class="stat-card">
+            <h3>7.2s</h3>
+            <p>Avg. Scan Time</p>
+          </div>
+          <div class="stat-card">
+            <h3>AI-X</h3>
+            <p>Detection Core</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="scanner-card">
+          <div class="scanner-ring ring-1"></div>
+          <div class="scanner-ring ring-2"></div>
+          <div class="scanner-core"></div>
+          <div class="scanner-line"></div>
+          <p>NEURAL SIGNAL ONLINE</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-grid">
+      <div class="input-card glass">
+        <div class="card-top">
+          <h3>Start Cognitive Scan</h3>
+          <span class="status online">● LIVE</span>
+        </div>
+
+        <form id="scanForm">
+          <div class="form-group">
+            <label for="name">Subject Name</label>
+            <input type="text" id="name" placeholder="Enter subject name..." required />
+          </div>
+
+          <div class="form-group">
+            <label for="question">Question Asked</label>
+            <input type="text" id="question" placeholder="E.g. Did you submit the assignment?" required />
+          </div>
+
+          <div class="form-group">
+            <label for="answer">Subject Response</label>
+            <textarea id="answer" rows="6" placeholder="Type the response here..." required></textarea>
+
+            <div class="extra-actions">
+              <button type="button" id="voiceBtn" class="mini-btn">🎤 Voice Input</button>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="submit" class="primary-btn">Run NeuroScan</button>
+            <button type="button" id="clearBtn" class="secondary-btn">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="scan-card glass">
+        <div class="card-top">
+          <h3>AI Scan Progress</h3>
+          <span class="status pulse">● ANALYZING</span>
+        </div>
+
+        <div class="scan-box" id="scanBox">
+          <div class="scan-circle">
+            <div class="inner-circle">
+              <span id="scanPercent">0%</span>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="scan-steps" id="scanSteps">
+            <p>Awaiting subject input...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="media-grid">
+      <div class="camera-card glass">
+        <div class="card-top">
+          <h3>Facial Recognition Feed</h3>
+          <span class="status secure">● ACTIVE</span>
+        </div>
+
+        <div class="camera-screen">
+          <div class="face-box"></div>
+          <div class="face-scan-line"></div>
+          <div class="camera-noise"></div>
+          <div class="camera-label">FACE MAP READY</div>
+        </div>
+      </div>
+
+      <div class="signal-card glass">
+        <div class="card-top">
+          <h3>Behavioral Metrics</h3>
+          <span class="status online">● STABLE</span>
+        </div>
+
+        <div class="signal-bars">
+          <div class="bar"><span></span></div>
+          <div class="bar"><span></span></div>
+          <div class="bar"><span></span></div>
+          <div class="bar"><span></span></div>
+          <div class="bar"><span></span></div>
+          <div class="bar"><span></span></div>
+        </div>
+
+        <div class="signal-labels">
+          <p>Pulse Tracking</p>
+          <p>Emotion Drift</p>
+          <p>Neural Noise</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section glass" id="resultCard">
+      <div class="card-top">
+        <h3>Detection Results</h3>
+        <span class="status secure">● VERIFIED</span>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-box">
+          <p>Truth Score</p>
+          <h2 id="truthScore">--%</h2>
+        </div>
+
+        <div class="result-box">
+          <p>Stress Level</p>
+          <h2 id="stressLevel">--</h2>
+        </div>
+
+        <div class="result-box">
+          <p>Confidence</p>
+          <h2 id="confidenceLevel">--</h2>
+        </div>
+
+        <div class="result-box">
+          <p>Response Pattern</p>
+          <h2 id="patternResult">--</h2>
+        </div>
+      </div>
+
+      <div class="verdict-card" id="verdictCard">
+        <p>FINAL AI VERDICT</p>
+        <h1 id="verdict">Awaiting scan...</h1>
+        <small id="subVerdict">System idle. No deception data yet.</small>
+      </div>
+
+      <div class="download-wrap">
+        <button id="downloadBtn" class="primary-btn">Download Result Card</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="warning-overlay" id="warningOverlay">
+    <div class="warning-box">
+      <h2>⚠ Access Restricted</h2>
+      <p>NeuroScan AI security shield detected unauthorized inspection attempt.</p>
+      <button id="closeWarning">Close</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>NeuroScan AI • Cognitive Detection Interface • Powered by TECHNIX Intelligence</p>
+  </footer>
+
+  <script src="Neuroscan.js"></script>
+</body>
+</html>
